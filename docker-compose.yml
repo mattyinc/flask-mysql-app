@@ -1,0 +1,22 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5050:5050"
+    environment:
+      DB_HOST: db
+      DB_USER: flask
+      DB_PASSWORD: flask123
+      DB_NAME: flaskdb
+    depends_on:
+      - db
+
+  db:
+    image: mysql/mysql-server:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: flaskdb
+      MYSQL_USER: flask
+      MYSQL_PASSWORD: flask123
+    ports:
+      - "3306:3306"
